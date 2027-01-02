@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Get Johnny Notes</title>
+<meta name="description" content="Turn typed notes into pages in your own handwriting. For Mac.">
+<link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:dark;--ink:#f2f5fa;--ink2:#aab2c1;--line:rgb(255 255 255/.12);--red:#ff6a58;--night:#07090e}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--night);position:relative}
+canvas{position:absolute;inset:0 0 auto;width:100%;height:620px;z-index:-1;-webkit-mask-image:linear-gradient(transparent 4%,#000 22%,rgb(0 0 0/.5) 62%,transparent);mask-image:linear-gradient(transparent 4%,#000 22%,rgb(0 0 0/.5) 62%,transparent)}
+main{max-width:720px;margin:0 auto;padding:72px 24px 96px}
+header{text-align:center}
+h1{font-size:clamp(38px,8vw,64px);line-height:1.02;letter-spacing:-.045em;margin:26px 0 16px;text-wrap:balance}
+h2{font-size:23px;letter-spacing:-.02em;line-height:1.25}
+.icon{width:108px;height:108px;display:block;margin:0 auto;filter:drop-shadow(0 0 44px rgb(214 228 255/.3))}
+.lead{font-size:20px;color:var(--ink2);text-wrap:balance}
+.btn{display:inline-block;background:#fff;color:var(--night);border:0;border-radius:99px;padding:16px 34px;font:650 18px/1.3 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:box-shadow .2s}
+.btn:hover{box-shadow:0 0 44px rgb(214 228 255/.5)}
+.btn.two{background:rgb(255 255 255/.08);color:var(--ink);border:1px solid var(--line);padding:9px 18px;font-size:15px}
+:focus-visible{outline:2px solid #7db7ff;outline-offset:3px}
+.get{margin:34px 0 14px}
+.small{font-size:15px;color:var(--ink2)}
+ol{list-style:none;padding:0;margin-top:84px;display:grid;gap:18px;scroll-margin-top:24px}
+li,#other{background:linear-gradient(rgb(255 255 255/.075),rgb(255 255 255/.035)),rgb(14 17 24/.8);border:1px solid var(--line);border-radius:26px;box-shadow:inset 0 1px 0 rgb(255 255 255/.09)}
+li{display:grid;grid-template-columns:52px 1fr;padding:30px 30px 30px 26px}
+.n{font-size:23px;font-weight:700;line-height:1.25;color:var(--red)}
+li p{margin-top:8px;color:var(--ink2)}
+b{color:var(--ink);font-weight:600}
+.pic{margin-top:20px;background:rgb(0 0 0/.35);border-radius:16px;padding:18px;display:flex;align-items:center;gap:16px;font-size:14px;line-height:1.4}
+.pic img{width:56px;height:56px}
+.pic .say{flex:1}
+.pill{background:rgb(255 255 255/.1);border:1px solid var(--line);border-radius:8px;padding:5px 13px;white-space:nowrap;font-weight:500}
+.pill.on{background:#fff;border-color:#fff;color:var(--night)}
+.btn.hl{background:#ffe550;padding:13px 26px;font-size:17px}
+.btn.hl:hover{box-shadow:0 0 40px rgb(255 229 80/.45)}
+li .press{margin-top:12px;color:var(--ink);font-weight:600}
+.stack{display:grid;gap:8px;text-align:center}
+.act{margin-top:18px}
+.after{margin-top:48px;text-align:center}.after p{margin:8px auto 0;color:var(--ink2);max-width:34em}
+#other{display:none;margin:30px 0 14px;padding:22px}
+#other .btn{margin-inline:auto}
+.notmac #other{display:block}.notmac .get{display:none}
+@media(max-width:520px){main{padding-top:48px}li{grid-template-columns:34px 1fr;padding:24px 20px}.pic{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<canvas id="w" aria-hidden="true"></canvas>
+<main>
+  <header>
+  <img class="icon" src="icon.png" alt="">
+  <h1>Your typed notes, in your handwriting.</h1>
+  <p class="lead">Johnny Notes is a free Mac app. Your handwriting and notes stay on your Mac.</p>
+
+  <p class="get"><a class="btn" id="dl" href="Johnny-Notes.dmg" download>Download for Mac</a></p>
+  <div id="other"><b>Open this page on your Mac.</b><br>Johnny Notes only runs on a Mac. <button class="btn two act" id="copy" type="button" style="display:block">Copy the link</button></div>
+  <p class="small">Needs an M1 or newer Mac with macOS 15 or later. <span id="v"></span></p>
+  </header>
+
+  <ol id="steps">
+    <li><span class="n">1</span><div>
+      <h2>Drag it into Applications</h2>
+      <p>Open <b>Johnny-Notes.dmg</b> from your Downloads. In the window that pops up, drag the app onto the folder.</p>
+      <div class="pic"><img src="icon.png" alt=""><span aria-hidden="true" style="font-size:24px">→</span><span class="pill">Applications</span></div>
+    </div></li>
+    <li><span class="n">2</span><div>
+      <h2>Open it once. Your Mac will block it.</h2>
+      <p>Open Johnny Notes from Applications. When the message comes up, click <b>Done</b>, not Move to Trash.</p>
+      <div class="pic"><div class="say"><b>“Johnny Notes” Not Opened</b></div><div class="stack"><span class="pill on">Done</span><span class="pill">Move to Trash</span></div></div>
+    </div></li>
+    <li><span class="n">3</span><div>
+      <h2>Click Open Anyway</h2>
+      <p>Go to <b>System Settings &gt; Privacy &amp; Security</b> and scroll down to Security. Click <b>Open Anyway</b>, then confirm with your Mac password.</p>
+      <div class="pic"><div class="say">“Johnny Notes” was blocked to protect your Mac.</div><span class="pill on">Open Anyway</span></div>
+      <a class="btn hl act" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security">Open Privacy &amp; Security</a>
+      <p class="press"><span aria-hidden="true">↑</span> Press here to go straight there</p>
+    </div></li>
+  </ol>
+
+  <div class="after">
+    <h2>That's it</h2>
+    <p>After this it opens like any other app. When there's an update, you just click a button in the app.</p>
+    <p class="small">Your Mac blocks it because Apple hasn't checked this app. Only install it if you know the person who sent you this link.</p>
+  </div>
+</main>
+<script>
+var ua=navigator.userAgent, mac=/Macintosh/.test(ua)&&!(navigator.maxTouchPoints>1);
+if(!mac)document.body.className="notmac";
+document.getElementById("dl").addEventListener("click",function(){setTimeout(function(){document.getElementById("steps").scrollIntoView({behavior:"smooth"})},400)});
+document.getElementById("copy").addEventListener("click",function(e){var b=e.target;navigator.clipboard.writeText(location.href.split("#")[0]).then(function(){b.textContent="Copied"},function(){b.textContent=location.host+location.pathname})});
+fetch("version.json").then(function(r){return r.json()}).then(function(j){document.getElementById("v").textContent="Version "+j.version+"."}).catch(function(){});
+// the same rippling ruled paper as in the app; it settles after a few seconds
+(function(){var c=document.getElementById("w"),g=c.getContext("2d"),t=0,left=matchMedia("(prefers-reduced-motion: reduce)").matches?0:5,last=0;
+function h(x,z){return .15*Math.sin(x*1.1+z*.55+t)*Math.cos(z*.8-t*.6)+.05*Math.sin(x*2.7-t*1.3)}
+function draw(){var k=Math.min(2,devicePixelRatio||1),W=c.clientWidth,H=c.clientHeight,f=430,z,x;c.width=W*k;c.height=H*k;g.scale(k,k);
+function y(x,z){return H*.1+(1-h(x,z))*f/z}
+g.strokeStyle="#7db7ff";for(z=15;z>.8;z-=.36){g.globalAlpha=Math.min(1,(15.4-z)/9)*.44;g.lineWidth=Math.min(1.5,Math.max(.6,2.6/z));g.beginPath();for(x=-10;x<=W+10;x+=10)g.lineTo(x,y((x-W/2)*z/f,z));g.stroke()}
+g.strokeStyle="#ff5a47";for(z=15;z>.8;z-=.2){g.globalAlpha=Math.min(1,(15.4-z)/9)*.85;g.lineWidth=Math.min(2.6,Math.max(.8,4/z));g.beginPath();g.moveTo(W/2-1.15*f/z,y(-1.15,z));g.lineTo(W/2-1.15*f/(z-.2),y(-1.15,z-.2));g.stroke()}}
+function tick(n){var d=last?Math.min(.05,(n-last)/1000):.016;last=n;left-=d;t+=d*Math.pow(Math.max(0,left/5),1.5);draw();if(left>0)requestAnimationFrame(tick)}
+draw();addEventListener("resize",draw);if(left)requestAnimationFrame(tick)})();
+</script>
+</body>
+</html>
